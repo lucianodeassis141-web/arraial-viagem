@@ -49,6 +49,14 @@
   .ordem button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:15px; cursor:pointer; color:var(--ink); }
   .ordem button.on { background:var(--mar); color:#fff; border-color:var(--mar); }
   .grp { font-size:13px; color:var(--mut); margin-bottom:4px; }
+  .status { font-size:14px; color:var(--ok); white-space:nowrap; min-width:70px; text-align:right; }
+  .quem { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .quem:empty { display:none; }
+  .pessoa { font-size:14px; border-radius:8px; padding:4px 10px; background:#f3f8fa; border:1px solid var(--line); }
+  .pessoa.sim { border-color:var(--ok); color:#155f35; }
+  .pessoa.talvez { border-color:var(--talvez); color:#7a5300; }
+  .pessoa.nao { border-color:var(--nao); color:#8a2f28; }
+  .pessoa i { font-style:normal; color:var(--mut); }
   .fim { font-size:14px; color:var(--mut); margin-top:28px; }
 </style>
 </head>
@@ -60,7 +68,7 @@
 <main>
   <div class="intro">
     Veja as opções, abra o anúncio e marque <b>Quero</b>, <b>Talvez</b> ou <b>Não</b>. Se quiser, escreva o porquê.
-    No fim, coloque seu nome lá embaixo e toque em <b>Enviar no WhatsApp</b>: sai uma mensagem pronta com o que você escolheu.
+    Antes, coloque <b>seu nome</b> na barra lá embaixo: tudo que você marcar fica salvo na hora, e todo mundo vê em cada opção quem marcou o quê.
     <br><br>Preço é o total das 4 noites que apareceu no Airbnb em 02/12. Pode mudar e ter taxa, o valor final aparece no anúncio.
   </div>
   <div class="ordem">
@@ -76,10 +84,11 @@
   <div class="cont" id="cont"></div>
   <div class="in">
     <input id="nome" placeholder="Seu nome" autocomplete="name">
-    <button id="enviar">Enviar no WhatsApp</button>
+    <span id="status" class="status"></span>
   </div>
 </div>
 <script>
+if (location.hostname.endsWith("github.io")) location.replace("https://arraial-viagem.pages.dev/");
 const BUSCA = "https://www.airbnb.com.br/s/Arraial-do-Cabo--RJ/homes?checkin=2026-12-12&checkout=2026-12-16&adults=4&children=1&min_bedrooms=2&amenities%5B%5D=7&amenities%5B%5D=9";
 const D = "?check_in=2026-12-12&check_out=2026-12-16&adults=4&children=1";
 const grupos = [
@@ -142,7 +151,32 @@ const grupos = [
 ];
 let votos = {}, notas = {};
 try { votos = JSON.parse(localStorage.getItem("arraial-votos")||"{}"); notas = JSON.parse(localStorage.getItem("arraial-notas")||"{}"); } catch(e){}
-function salvar(){ try { localStorage.setItem("arraial-votos", JSON.stringify(votos)); localStorage.setItem("arraial-notas", JSON.stringify(notas)); localStorage.setItem("arraial-nome", document.getElementById("nome").value); } catch(e){} }
+let pessoas = {}, temServidor = false, timer = null;
+const st = t => { document.getElementById("status").textContent = t; };
+function salvar(){
+  try { localStorage.setItem("arraial-votos", JSON.stringify(votos)); localStorage.setItem("arraial-notas", JSON.stringify(notas)); localStorage.setItem("arraial-nome", document.getElementById("nome").value); } catch(e){}
+  if (!temServidor) return;
+  const nome = document.getElementById("nome").value.trim();
+  if (!nome) { st("Falta o nome"); return; }
+  clearTimeout(timer); st("Salvando...");
+  timer = setTimeout(async () => {
+    try {
+      const r = await fetch("api/votos", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ nome, votos, notas }) });
+      if (!r.ok) throw 0;
+      pessoas = (await r.json()).pessoas || {}; st("Salvo"); pintar();
+    } catch(e) { st("Não salvou"); }
+  }, 700);
+}
+async function carregar(){
+  try {
+    const r = await fetch("api/votos", { cache:"no-store" });
+    if (!r.ok) throw 0;
+    pessoas = (await r.json()).pessoas || {}; temServidor = true;
+    const nome = document.getElementById("nome").value.trim();
+    if (nome && pessoas[nome] && !Object.keys(votos).length) { votos = pessoas[nome].votos||{}; notas = pessoas[nome].notas||{}; desenhar(); }
+    else pintar();
+  } catch(e) { temServidor = false; }
+}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const lista = document.getElementById("lista");
 const valor = o => Number(o.preco.replace(/\D/g,""));
@@ -163,6 +197,7 @@ function card(o, mostrarGrupo) {
         <button data-id="${o.id}" data-v="nao">Não</button>
       </div>
       <textarea data-nota="${o.id}" placeholder="Comentário (opcional)">${esc(notas[o.id]||"")}</textarea>
+      <div class="quem" id="q-${o.id}"></div>
     </div>`;
 }
 const todos = grupos.flatMap(g=>g.itens);
@@ -191,30 +226,29 @@ function pintar(){
     c.className = "card" + (votos[o.id] ? " sel-"+votos[o.id] : "");
     c.querySelectorAll(".voto button").forEach(b => b.classList.toggle("on", votos[o.id]===b.dataset.v));
   }
+  const eu = document.getElementById("nome").value.trim();
+  const rot = {sim:"Quero", talvez:"Talvez", nao:"Não"};
+  for (const o of todos) {
+    const q = document.getElementById("q-"+o.id); if (!q) continue;
+    q.innerHTML = Object.entries(pessoas).filter(([n,p]) => n!==eu && (p.votos[o.id] || p.notas[o.id]))
+      .map(([n,p]) => `<span class="pessoa ${p.votos[o.id]||""}"><b>${esc(n)}</b>: ${esc(rot[p.votos[o.id]]||"")}${p.notas[o.id]?` <i>"${esc(p.notas[o.id])}"</i>`:""}</span>`).join("");
+  }
   const n = Object.values(votos).filter(v=>v==="sim").length;
   document.getElementById("cont").textContent = n ? `Você marcou Quero em ${n}.` : "";
 }
 lista.addEventListener("click", e => {
   const b = e.target.closest(".voto button"); if (!b) return;
   const id = b.dataset.id; votos[id] = votos[id]===b.dataset.v ? undefined : b.dataset.v;
-  if (!votos[id]) delete votos[id]; salvar(); pintar();
+  if (!votos[id]) delete votos[id];
+  if (temServidor && !document.getElementById("nome").value.trim()) { document.getElementById("nome").focus(); alert("Coloque seu nome na barra lá embaixo para salvar."); }
+  salvar(); pintar();
 });
 lista.addEventListener("input", e => { const id = e.target.dataset.nota; if (id) { notas[id] = e.target.value; salvar(); } });
 try { document.getElementById("nome").value = localStorage.getItem("arraial-nome")||""; } catch(e){}
 document.getElementById("nome").addEventListener("input", salvar);
-document.getElementById("enviar").addEventListener("click", () => {
-  const nome = document.getElementById("nome").value.trim();
-  const rot = {sim:"Quero", talvez:"Talvez", nao:"Não"};
-  let txt = `Arraial 12 a 16/12${nome?" · "+nome:""}\n`;
-  for (const v of ["sim","talvez","nao"]) {
-    const os = todos.filter(o=>votos[o.id]===v);
-    if (!os.length) continue;
-    txt += `\n${rot[v]}:\n` + os.map(o=>`- ${o.nome} (${o.preco})${notas[o.id]?": "+notas[o.id]:""}`).join("\n") + "\n";
-  }
-  if (!Object.keys(votos).length) { alert("Marque Quero, Talvez ou Não em pelo menos uma opção."); return; }
-  window.open("https://wa.me/?text="+encodeURIComponent(txt), "_blank");
-});
 desenhar();
+carregar();
+setInterval(() => { if (temServidor && document.visibilityState==="visible") fetch("api/votos",{cache:"no-store"}).then(r=>r.json()).then(d=>{ pessoas=d.pessoas||{}; pintar(); }).catch(()=>{}); }, 20000);
 </script>
 </body>
 </html>

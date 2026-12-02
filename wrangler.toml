@@ -1,0 +1,7 @@
+name = "arraial-viagem"
+pages_build_output_dir = "publicar"
+compatibility_date = "2024-09-01"
+
+[[kv_namespaces]]
+binding = "VOTOS"
+id = "f0feee24d61043bb8932b79d7a07f006"

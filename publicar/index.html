@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arraial do Cabo · 12 a 16/12</title>
+<style>
+  :root { --bg:#e9f2f5; --card:#fff; --ink:#1b2730; --mut:#5d6a73; --line:#d3e1e6; --mar:#0b6e8a; --ok:#1f8a4c; --talvez:#c58a12; --nao:#b5433a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; font-size:17px; line-height:1.45; }
+  header { background:var(--mar); color:#fff; padding:28px 16px 22px; }
+  header h1 { margin:0; font-size:28px; }
+  header p { margin:6px 0 0; opacity:.9; font-size:16px; }
+  main { max-width:760px; margin:0 auto; padding:16px 16px 140px; }
+  .intro { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin:6px 0 8px; font-size:16px; }
+  .intro b { color:var(--mar); }
+  h2 { font-size:19px; color:var(--mar); margin:30px 0 4px; }
+  .h2sub { color:var(--mut); font-size:15px; margin:0 0 10px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0; }
+  .card.sel-sim { border-color:var(--ok); box-shadow:0 0 0 2px var(--ok) inset; }
+  .card.sel-talvez { border-color:var(--talvez); box-shadow:0 0 0 2px var(--talvez) inset; }
+  .card.sel-nao { opacity:.55; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .nome { font-weight:700; font-size:18px; }
+  .preco { font-weight:700; font-size:18px; white-space:nowrap; }
+  .preco small { display:block; font-weight:400; color:var(--mut); font-size:13px; text-align:right; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .tag { background:#eef5f7; color:#174f60; border-radius:999px; padding:3px 10px; font-size:14px; }
+  .tag.star { background:#fff4dc; color:#7a5300; }
+  ul { margin:6px 0 0; padding-left:20px; font-size:15.5px; }
+  li.mais::marker { content:"+  "; color:var(--ok); font-weight:700; }
+  li.menos::marker { content:"−  "; color:var(--nao); font-weight:700; }
+  .abrir { display:inline-block; margin-top:12px; background:var(--mar); color:#fff; text-decoration:none; padding:10px 14px; border-radius:8px; font-size:15px; }
+  .aviso { font-size:14px; color:var(--mut); margin-top:6px; }
+  .voto { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .voto button { flex:1; min-width:90px; border:1px solid var(--line); background:#f3f8fa; border-radius:8px; padding:10px 6px; font-size:15px; cursor:pointer; color:var(--ink); }
+  .voto button.on[data-v="sim"] { background:var(--ok); color:#fff; border-color:var(--ok); }
+  .voto button.on[data-v="talvez"] { background:var(--talvez); color:#fff; border-color:var(--talvez); }
+  .voto button.on[data-v="nao"] { background:var(--nao); color:#fff; border-color:var(--nao); }
+  textarea, input { width:100%; border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; font-size:15px; margin-top:8px; background:#fff; color:var(--ink); }
+  textarea { min-height:44px; resize:vertical; }
+  .barra { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:10px 16px; }
+  .barra .in { max-width:760px; margin:0 auto; display:flex; gap:8px; align-items:center; }
+  .barra input { margin:0; flex:1; }
+  .barra button { background:#1f8a4c; color:#fff; border:0; border-radius:8px; padding:12px 14px; font-size:15px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .cont { font-size:13px; color:var(--mut); max-width:760px; margin:0 auto 6px; }
+  .ordem { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:18px 0 0; font-size:15px; color:var(--mut); }
+  .ordem button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-size:15px; cursor:pointer; color:var(--ink); }
+  .ordem button.on { background:var(--mar); color:#fff; border-color:var(--mar); }
+  .grp { font-size:13px; color:var(--mut); margin-bottom:4px; }
+  .status { font-size:14px; color:var(--ok); white-space:nowrap; min-width:70px; text-align:right; }
+  .quem { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .quem:empty { display:none; }
+  .pessoa { font-size:14px; border-radius:8px; padding:4px 10px; background:#f3f8fa; border:1px solid var(--line); }
+  .pessoa.sim { border-color:var(--ok); color:#155f35; }
+  .pessoa.talvez { border-color:var(--talvez); color:#7a5300; }
+  .pessoa.nao { border-color:var(--nao); color:#8a2f28; }
+  .pessoa i { font-style:normal; color:var(--mut); }
+  .fim { font-size:14px; color:var(--mut); margin-top:28px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Arraial do Cabo · 12 a 16/12</h1>
+  <p>4 noites, 5 pessoas (4 adultos e 1 criança). Vamos de carro.</p>
+</header>
+<main>
+  <div class="intro">
+    Veja as opções, abra o anúncio e marque <b>Quero</b>, <b>Talvez</b> ou <b>Não</b>. Se quiser, escreva o porquê.
+    Antes, coloque <b>seu nome</b> na barra lá embaixo: tudo que você marcar fica salvo na hora, e todo mundo vê em cada opção quem marcou o quê.
+    <br><br>Preço é o total das 4 noites que apareceu no Airbnb em 02/12. Pode mudar e ter taxa, o valor final aparece no anúncio.
+  </div>
+  <div class="ordem">
+    <span>Ordenar:</span>
+    <button data-o="menor">Menor valor</button>
+    <button data-o="maior">Maior valor</button>
+    <button data-o="grupo">Por tipo</button>
+  </div>
+  <div id="lista"></div>
+  <p class="fim">Para as crianças: a Prainha e a Praia Grande têm mais onda e água gelada. Praia dos Anjos não é boa para banho (é dos barcos). As praias mais calmas (Prainhas do Pontal, Forno) se vai de barco ou trilha.</p>
+</main>
+<div class="barra">
+  <div class="cont" id="cont"></div>
+  <div class="in">
+    <input id="nome" placeholder="Seu nome" autocomplete="name">
+    <span id="status" class="status"></span>
+  </div>
+</div>
+<script>
+if (location.hostname.endsWith("github.io")) location.replace("https://arraial-viagem.pages.dev/");
+const BUSCA = "https://www.airbnb.com.br/s/Arraial-do-Cabo--RJ/homes?checkin=2026-12-12&checkout=2026-12-16&adults=4&children=1&min_bedrooms=2&amenities%5B%5D=7&amenities%5B%5D=9";
+const D = "?check_in=2026-12-12&check_out=2026-12-16&adults=4&children=1";
+const grupos = [
+  { t:"Condomínio com lazer, um pouco mais longe", s:"Sossego e piscina. Para a praia, carro ou Uber.", itens:[
+    { id:"golden", nome:"Golden Lake Residence", preco:"R$ 1.630", url:"https://www.airbnb.com.br/rooms/41574792"+D,
+      tags:["2 quartos","2 banheiros","Nota 4,88 · 225 avaliações","Estacionamento"],
+      mais:["Condomínio fechado com lazer, ao lado da Lagoa de Araruama","Muita avaliação boa: é o mais avaliado da lista"],
+      menos:["15 min a pé da Praia Grande, na prática é carro para tudo","Nota de localização 4,7, a menor da lista","Anunciado por administradora, não por Superhost"] },
+    { id:"vistalagoa", nome:"Apartamento completo / vista lagoa", preco:"R$ 2.033", url:BUSCA, busca:true,
+      tags:["2 quartos","2 banheiros","Nota 4,92 · 130 avaliações","Superhost"],
+      mais:["Superhost com muitas avaliações","Piscina e estacionamento"],
+      menos:["Ainda não confirmamos o bairro (pelo nome, fica do lado da lagoa)"] },
+    { id:"condfechado", nome:"Arraial do Cabo Condomínio Fechado", preco:"R$ 2.106", url:BUSCA, busca:true,
+      tags:["2 quartos","2 banheiros","Nota 4,89 · 62 avaliações"],
+      mais:["Condomínio fechado, piscina e estacionamento"],
+      menos:["Ainda não confirmamos o bairro"] },
+    { id:"caribe", nome:"Apartamento no Caribe brasileiro", preco:"R$ 1.683", url:BUSCA, busca:true,
+      tags:["2 quartos","2 banheiros","Nota 4,96 · 28 avaliações"],
+      mais:["Nota muito alta, piscina e estacionamento"],
+      menos:["Ainda não confirmamos o bairro","Menos avaliações"] },
+    { id:"306", nome:"306 Apê com vista ao mar, piscina e sauna", preco:"R$ 2.812", url:"https://www.airbnb.com.br/rooms/1037950264453851786"+D,
+      tags:["2 quartos","2 banheiros","Nota 4,97 · 29 avaliações"],
+      mais:["Vista para o mar, piscina e sauna"],
+      menos:["Um dos mais caros"] }
+  ]},
+  { t:"Perto da praia, dá para ir a pé", s:"Centro, Prainha e Praia dos Anjos. Carro fica parado.", itens:[
+    { id:"prainha100", nome:"Ap a 100 m da Prainha", preco:"R$ 2.390", url:"https://www.airbnb.com.br/rooms/42360907"+D,
+      tags:["2 quartos","2 banheiros","Nota 4,99 · 187 avaliações","Superhost","Porteiro 24h"],
+      mais:["O mais seguro: porteiro 24h, elevador e garagem","Melhor nota com muita avaliação. Localização nota 5,0"],
+      menos:["Mais caro que os outros perto da praia"] },
+    { id:"3quartos", nome:"3 quartos vista mar, 150 m da Prainha", preco:"R$ 1.981", url:"https://www.airbnb.com.br/rooms/1381081780392678115"+D,
+      tags:["3 quartos","2 banheiros","Nota 4,76 · 54 avaliações","Superhost"],
+      mais:["Um quarto para cada casal e um para o pequeno","Vista para o mar, garagem"],
+      menos:["Vaga de garagem não é marcada (por ordem de chegada)","Nota um pouco menor"] },
+    { id:"prainha180", nome:"Apt completo, 180 m da Prainha", preco:"R$ 1.557", url:"https://www.airbnb.com.br/rooms/53125838"+D,
+      tags:["2 quartos","2 banheiros","Nota 4,93 · 118 avaliações","Superhost"],
+      mais:["Melhor custo: barato e muito bem avaliado","Condomínio com estacionamento e churrasqueira"],
+      menos:["Prainha lota em dezembro"] },
+    { id:"2suites", nome:"2 suítes, apto amplo na Prainha", preco:"R$ 1.550", url:"https://www.airbnb.com.br/rooms/568742447795689524"+D,
+      tags:["2 suítes","Nota 4,9 · 40 avaliações","Superhost","Garagem coberta"],
+      mais:["Cada casal com seu banheiro","Anfitrião diz que o prédio é tranquilo e seguro"],
+      menos:["1º andar sem elevador (um lance de escada)"] },
+    { id:"casaanjos", nome:"Casa na Praia dos Anjos com garagem", preco:"R$ 1.129", url:"https://www.airbnb.com.br/rooms/1533544627923637932"+D,
+      tags:["Casa","2 quartos","2 banheiros","Nota 4,85 · 26 avaliações","Superhost"],
+      mais:["O mais barato","Rua residencial tranquila, 4 min a pé da Praia Grande","Perto dos passeios de barco, garagem privativa"],
+      menos:["Casa, sem portaria","Menos avaliações"] },
+    { id:"cobertura", nome:"Cobertura 3 quartos vista mar, 3 vagas", preco:"R$ 2.847", url:"https://www.airbnb.com.br/rooms/570175492912392174"+D,
+      tags:["3 quartos","4 banheiros","Nota 4,88 · 112 avaliações"],
+      mais:["A mais espaçosa, vista para o mar"],
+      menos:["Uma das mais caras"] }
+  ]},
+  { t:"Muito bons, mas só livres em parte das datas", s:"Só servem se der para mudar o dia de chegar ou sair.", itens:[
+    { id:"goldengarden", nome:"Golden Lake Garden, frente à lagoa", preco:"R$ 1.405", nt:"3 noites", url:"https://www.airbnb.com.br/rooms/44861935",
+      tags:["Livre de 11 a 14/12","Nota 4,95 · 244 avaliações"],
+      mais:["Melhor nota do Golden Lake"], menos:["Não pega 15 e 16/12"] },
+    { id:"resort", nome:"Resort no paraíso perto da praia", preco:"R$ 1.740", nt:"3 noites", url:"https://www.airbnb.com.br/rooms/52111661",
+      tags:["Livre de 13 a 16/12","Nota 4,93 · 127 avaliações"],
+      mais:["Muito bem avaliado"], menos:["Teria que chegar dia 13"] }
+  ]}
+];
+let votos = {}, notas = {};
+try { votos = JSON.parse(localStorage.getItem("arraial-votos")||"{}"); notas = JSON.parse(localStorage.getItem("arraial-notas")||"{}"); } catch(e){}
+let pessoas = {}, temServidor = false, timer = null;
+const st = t => { document.getElementById("status").textContent = t; };
+function salvar(){
+  try { localStorage.setItem("arraial-votos", JSON.stringify(votos)); localStorage.setItem("arraial-notas", JSON.stringify(notas)); localStorage.setItem("arraial-nome", document.getElementById("nome").value); } catch(e){}
+  if (!temServidor) return;
+  const nome = document.getElementById("nome").value.trim();
+  if (!nome) { st("Falta o nome"); return; }
+  clearTimeout(timer); st("Salvando...");
+  timer = setTimeout(async () => {
+    try {
+      const r = await fetch("api/votos", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ nome, votos, notas }) });
+      if (!r.ok) throw 0;
+      pessoas = (await r.json()).pessoas || {}; st("Salvo"); pintar();
+    } catch(e) { st("Não salvou"); }
+  }, 700);
+}
+async function carregar(){
+  try {
+    const r = await fetch("api/votos", { cache:"no-store" });
+    if (!r.ok) throw 0;
+    pessoas = (await r.json()).pessoas || {}; temServidor = true;
+    const nome = document.getElementById("nome").value.trim();
+    if (nome && pessoas[nome] && !Object.keys(votos).length) { votos = pessoas[nome].votos||{}; notas = pessoas[nome].notas||{}; desenhar(); }
+    else pintar();
+  } catch(e) { temServidor = false; }
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const lista = document.getElementById("lista");
+const valor = o => Number(o.preco.replace(/\D/g,""));
+grupos.forEach(g => g.itens.forEach(o => o.grupo = g.t));
+let ordem = "menor";
+try { ordem = localStorage.getItem("arraial-ordem") || "menor"; } catch(e){}
+function card(o, mostrarGrupo) {
+  return `<div class="card" id="c-${o.id}">
+      ${mostrarGrupo?`<div class="grp">${esc(o.grupo)}</div>`:""}
+      <div class="top"><div class="nome">${esc(o.nome)}</div><div class="preco">${esc(o.preco)}<small>${esc(o.nt||"4 noites")}</small></div></div>
+      <div class="tags">${o.tags.map(t=>`<span class="tag${/Nota|Superhost/.test(t)?" star":""}">${esc(t)}</span>`).join("")}</div>
+      <ul>${o.mais.map(m=>`<li class="mais">${esc(m)}</li>`).join("")}${o.menos.map(m=>`<li class="menos">${esc(m)}</li>`).join("")}</ul>
+      <a class="abrir" href="${o.url}" target="_blank" rel="noopener">Abrir no Airbnb</a>
+      ${o.busca?`<div class="aviso">Abre a busca: procure pelo nome "${esc(o.nome)}".</div>`:""}
+      <div class="voto">
+        <button data-id="${o.id}" data-v="sim">Quero</button>
+        <button data-id="${o.id}" data-v="talvez">Talvez</button>
+        <button data-id="${o.id}" data-v="nao">Não</button>
+      </div>
+      <textarea data-nota="${o.id}" placeholder="Comentário (opcional)">${esc(notas[o.id]||"")}</textarea>
+      <div class="quem" id="q-${o.id}"></div>
+    </div>`;
+}
+const todos = grupos.flatMap(g=>g.itens);
+function desenhar() {
+  let html = "";
+  if (ordem === "grupo") {
+    for (const g of grupos) html += `<h2>${esc(g.t)}</h2><p class="h2sub">${esc(g.s)}</p>` + g.itens.map(o=>card(o,false)).join("");
+  } else {
+    const inteiras = todos.filter(o=>!o.nt), parte = todos.filter(o=>o.nt);
+    const f = ordem === "menor" ? (a,b)=>valor(a)-valor(b) : (a,b)=>valor(b)-valor(a);
+    html += `<h2>${ordem==="menor"?"Do menor para o maior valor":"Do maior para o menor valor"}</h2><p class="h2sub">As 4 noites, de 12 a 16/12.</p>` + inteiras.sort(f).map(o=>card(o,true)).join("");
+    html += `<h2>Só parte das datas</h2><p class="h2sub">Preço de 3 noites, por isso ficam separados.</p>` + parte.sort(f).map(o=>card(o,true)).join("");
+  }
+  lista.innerHTML = html;
+  document.querySelectorAll(".ordem button").forEach(b => b.classList.toggle("on", b.dataset.o === ordem));
+  pintar();
+}
+document.querySelector(".ordem").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  ordem = b.dataset.o; try { localStorage.setItem("arraial-ordem", ordem); } catch(e){}
+  desenhar();
+});
+function pintar(){
+  for (const o of todos) {
+    const c = document.getElementById("c-"+o.id);
+    c.className = "card" + (votos[o.id] ? " sel-"+votos[o.id] : "");
+    c.querySelectorAll(".voto button").forEach(b => b.classList.toggle("on", votos[o.id]===b.dataset.v));
+  }
+  const eu = document.getElementById("nome").value.trim();
+  const rot = {sim:"Quero", talvez:"Talvez", nao:"Não"};
+  for (const o of todos) {
+    const q = document.getElementById("q-"+o.id); if (!q) continue;
+    q.innerHTML = Object.entries(pessoas).filter(([n,p]) => n!==eu && (p.votos[o.id] || p.notas[o.id]))
+      .map(([n,p]) => `<span class="pessoa ${p.votos[o.id]||""}"><b>${esc(n)}</b>: ${esc(rot[p.votos[o.id]]||"")}${p.notas[o.id]?` <i>"${esc(p.notas[o.id])}"</i>`:""}</span>`).join("");
+  }
+  const n = Object.values(votos).filter(v=>v==="sim").length;
+  document.getElementById("cont").textContent = n ? `Você marcou Quero em ${n}.` : "";
+}
+lista.addEventListener("click", e => {
+  const b = e.target.closest(".voto button"); if (!b) return;
+  const id = b.dataset.id; votos[id] = votos[id]===b.dataset.v ? undefined : b.dataset.v;
+  if (!votos[id]) delete votos[id];
+  if (temServidor && !document.getElementById("nome").value.trim()) { document.getElementById("nome").focus(); alert("Coloque seu nome na barra lá embaixo para salvar."); }
+  salvar(); pintar();
+});
+lista.addEventListener("input", e => { const id = e.target.dataset.nota; if (id) { notas[id] = e.target.value; salvar(); } });
+try { document.getElementById("nome").value = localStorage.getItem("arraial-nome")||""; } catch(e){}
+document.getElementById("nome").addEventListener("input", salvar);
+desenhar();
+carregar();
+setInterval(() => { if (temServidor && document.visibilityState==="visible") fetch("api/votos",{cache:"no-store"}).then(r=>r.json()).then(d=>{ pessoas=d.pessoas||{}; pintar(); }).catch(()=>{}); }, 20000);
+</script>
+</body>
+</html>
